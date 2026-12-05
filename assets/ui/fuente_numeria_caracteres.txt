@@ -1,0 +1,2 @@
+Celdas de 6x10 px, una fila, en este orden (el último es espacio):
+ABCDEFGHIJKLMNOPQRSTUVWXYZÁÉÍÓÚÑ0123456789+-x/=?¿!¡.,:% 
