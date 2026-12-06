@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dabihesudmp2v"]
 
-[ext_resource type="Texture2D" uid="uid://c18rm7v48ogvg" path="res://assets/objetos/puerta_falsa.png" id="1_rmfyn"]
+[ext_resource type="Texture2D" uid="uid://c18rm7v48ogvg" path="res://assets/objetos/puerta falsa/puerta_falsa.png" id="1_rmfyn"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_uj04i"]
 radius = 45.0
