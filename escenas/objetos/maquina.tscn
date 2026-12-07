@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dm7xy6iqj6fgf"]
+
+[ext_resource type="Texture2D" uid="uid://ckbes2tfublf3" path="res://assets/objetos/maquina/maquina.png" id="1_p4v73"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ir1vx"]
+atlas = ExtResource("1_p4v73")
+region = Rect2(48, 0, 48, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ty0te"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ir1vx")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_uj04i"]
+radius = 28.0
+height = 84.0
+
+[node name="maquina" type="Node2D" unique_id=489206796]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1979942016]
+sprite_frames = SubResource("SpriteFrames_ty0te")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=781809544]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2104961198]
+shape = SubResource("CapsuleShape2D_uj04i")

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cq6swr7mkw8ak"]
+
+[ext_resource type="Texture2D" uid="uid://10d3dhcdq18i" path="res://assets/objetos/cofre/cofre.png" id="1_cdi0l"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aie4e"]
+atlas = ExtResource("1_cdi0l")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ty0te"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aie4e")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w4mfu"]
+size = Vector2(35, 29)
+
+[node name="cofre" type="Node2D" unique_id=681332654]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=82279583]
+sprite_frames = SubResource("SpriteFrames_ty0te")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=250511209]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=85409589]
+position = Vector2(-0.5, 4)
+shape = SubResource("RectangleShape2D_w4mfu")
