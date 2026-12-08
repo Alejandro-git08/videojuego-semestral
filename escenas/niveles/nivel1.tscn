@@ -133,6 +133,7 @@ tile_map_data = PackedByteArray("AAAAACUAAAAAAAMAAAAAACYAAAAAAAEAAAAAACcAAAAAAAI
 tile_set = SubResource("TileSet_jc63w")
 
 [node name="CharacterBody2D" parent="." unique_id=1301606665 instance=ExtResource("2_fs5jn")]
+position = Vector2(118, 478)
 
 [node name="cofre" parent="." unique_id=681332654 instance=ExtResource("2_4fndp")]
 position = Vector2(997, 608)
@@ -147,6 +148,7 @@ position = Vector2(589, 480)
 position = Vector2(35, 462)
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=187458410]
+scroll_offset = Vector2(190, 11)
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=258558066]
 
