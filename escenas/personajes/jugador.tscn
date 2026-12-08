@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://crpw1hyau8s1m"]
 
 [ext_resource type="Texture2D" uid="uid://dmx2o7rhhxan" path="res://assets/personajes/nova.png" id="1_u120h"]
+[ext_resource type="Script" uid="uid://6ybq5v2rpnnk" path="res://scripts/personajes/jugador.gd" id="1_x8qsx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ty0te"]
 size = Vector2(40, 54)
@@ -95,12 +96,17 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tbnhh")
 }],
-"loop": 1,
+"loop": 2,
 "name": &"saltar",
 "speed": 5.0
 }]
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1301606665]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w4mfu"]
+size = Vector2(49, 54)
+
+[node name="jugador" type="CharacterBody2D" unique_id=1301606665 groups=["jugador"]]
+collision_layer = 2
+script = ExtResource("1_x8qsx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=541172667]
 position = Vector2(-2, 3)
@@ -110,3 +116,14 @@ shape = SubResource("RectangleShape2D_ty0te")
 sprite_frames = SubResource("SpriteFrames_ty0te")
 animation = &"saltar"
 frame_progress = 0.45293987
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=714962141]
+zoom = Vector2(2, 2)
+
+[node name="DetectorDanio" type="Area2D" parent="." unique_id=829530290]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectorDanio" unique_id=841958817]
+position = Vector2(-1.5, 3)
+shape = SubResource("RectangleShape2D_w4mfu")
