@@ -1,0 +1,184 @@
+[gd_scene format=3 uid="uid://s107ks8mv2do"]
+
+[ext_resource type="Texture2D" uid="uid://cv47et6u7287x" path="res://assets/ui/panel_operacion_9slice.png" id="1_8t30k"]
+[ext_resource type="Script" uid="uid://685tr5wmqdkt" path="res://escenas/ui/ventana_operacion.gd" id="2_bgujk"]
+[ext_resource type="Texture2D" uid="uid://clkm1jicj7b44" path="res://assets/ui/slot_empty.png" id="2_keja8"]
+[ext_resource type="Texture2D" uid="uid://dhdn0mok5uot0" path="res://assets/ui/key_1.png" id="3_bgujk"]
+[ext_resource type="Texture2D" uid="uid://bmu0h0pbi6lkc" path="res://assets/ui/key_1_down.png" id="4_fmq24"]
+[ext_resource type="Texture2D" uid="uid://bg1b3m5dacjhp" path="res://assets/ui/key_2.png" id="5_1lx0q"]
+[ext_resource type="Texture2D" uid="uid://dybfblnvk26rb" path="res://assets/ui/key_2_down.png" id="6_45hew"]
+[ext_resource type="Texture2D" uid="uid://cajo7m4mxvukk" path="res://assets/ui/key_3.png" id="7_ti6yw"]
+[ext_resource type="Texture2D" uid="uid://bjfijrus6nryg" path="res://assets/ui/key_3_down.png" id="8_cefqh"]
+[ext_resource type="Texture2D" uid="uid://bvsy82pvmai7g" path="res://assets/ui/key_4.png" id="9_dsmlm"]
+[ext_resource type="Texture2D" uid="uid://cq4rocjwb47gf" path="res://assets/ui/key_4_down.png" id="10_j1c6f"]
+[ext_resource type="Texture2D" uid="uid://7xlqyfjlyjxv" path="res://assets/ui/key_5.png" id="11_li0pa"]
+[ext_resource type="Texture2D" uid="uid://dg1elyq15j13e" path="res://assets/ui/key_5_down.png" id="12_jamm3"]
+[ext_resource type="Texture2D" uid="uid://bpo4dxoxtbp5m" path="res://assets/ui/key_6.png" id="13_n5vdh"]
+[ext_resource type="Texture2D" uid="uid://cnabbhfvmmhjd" path="res://assets/ui/key_6_down.png" id="14_vo5bv"]
+[ext_resource type="Texture2D" uid="uid://pi3a050rhc1m" path="res://assets/ui/key_7.png" id="15_ebnci"]
+[ext_resource type="Texture2D" uid="uid://dqviqa146xjee" path="res://assets/ui/key_7_down.png" id="16_3wer0"]
+[ext_resource type="Texture2D" uid="uid://c7qn1jscfcgjq" path="res://assets/ui/key_8.png" id="17_a0l1s"]
+[ext_resource type="Texture2D" uid="uid://b1f5qcmre7ugj" path="res://assets/ui/key_8_down.png" id="18_xm1xd"]
+[ext_resource type="Texture2D" uid="uid://dpr1pg2gw8678" path="res://assets/ui/key_9.png" id="19_j1had"]
+[ext_resource type="Texture2D" uid="uid://crw8r2wfxgx1w" path="res://assets/ui/key_9_down.png" id="20_pswwu"]
+[ext_resource type="Texture2D" uid="uid://dthniu4qb1euh" path="res://assets/ui/key_0.png" id="21_lxid5"]
+[ext_resource type="Texture2D" uid="uid://dq0nd4oeipagi" path="res://assets/ui/key_0_down.png" id="22_ak3y1"]
+
+[node name="VentanaOperacion" type="Control" unique_id=1239305430]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fondo" type="ColorRect" parent="." unique_id=1032984916]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.23529412)
+
+[node name="Centrar" type="CenterContainer" parent="." unique_id=1659004584]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="NinePatchRect" parent="Centrar" unique_id=1777119395]
+custom_minimum_size = Vector2(500, 540)
+layout_mode = 2
+texture = ExtResource("1_8t30k")
+patch_margin_left = 8
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 8
+script = ExtResource("2_bgujk")
+
+[node name="Margen" type="MarginContainer" parent="Centrar/Panel" unique_id=1990481754]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 28
+
+[node name="Contenido" type="VBoxContainer" parent="Centrar/Panel/Margen" unique_id=93167847]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Titulo" type="Label" parent="Centrar/Panel/Margen/Contenido" unique_id=385271360]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "RESUELVE LA OPERACIÓN"
+horizontal_alignment = 1
+
+[node name="Operacion" type="Label" parent="Centrar/Panel/Margen/Contenido" unique_id=100528063]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "3 + 2 = ?"
+horizontal_alignment = 1
+
+[node name="Respuesta" type="HBoxContainer" parent="Centrar/Panel/Margen/Contenido" unique_id=273718561]
+layout_mode = 2
+alignment = 1
+
+[node name="Casilla1" type="TextureRect" parent="Centrar/Panel/Margen/Contenido/Respuesta" unique_id=1142555768]
+custom_minimum_size = Vector2(42, 54)
+layout_mode = 2
+texture = ExtResource("2_keja8")
+
+[node name="Casilla2" type="TextureRect" parent="Centrar/Panel/Margen/Contenido/Respuesta" unique_id=1801964609]
+custom_minimum_size = Vector2(42, 54)
+layout_mode = 2
+texture = ExtResource("2_keja8")
+
+[node name="Casilla3" type="TextureRect" parent="Centrar/Panel/Margen/Contenido/Respuesta" unique_id=185428198]
+custom_minimum_size = Vector2(42, 54)
+layout_mode = 2
+texture = ExtResource("2_keja8")
+
+[node name="CenterContainer" type="CenterContainer" parent="Centrar/Panel/Margen/Contenido" unique_id=398798905]
+layout_mode = 2
+
+[node name="Teclado" type="GridContainer" parent="Centrar/Panel/Margen/Contenido/CenterContainer" unique_id=163439087]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 3
+
+[node name="Numero1" type="TextureButton" parent="Centrar/Panel/Margen/Contenido/CenterContainer/Teclado" unique_id=1420032559]
+layout_mode = 2
+texture_normal = ExtResource("3_bgujk")
+texture_pressed = ExtResource("4_fmq24")
+
+[node name="Numero2" type="TextureButton" parent="Centrar/Panel/Margen/Contenido/CenterContainer/Teclado" unique_id=1512488266]
+layout_mode = 2
+texture_normal = ExtResource("5_1lx0q")
+texture_pressed = ExtResource("6_45hew")
+
+[node name="Numero3" type="TextureButton" parent="Centrar/Panel/Margen/Contenido/CenterContainer/Teclado" unique_id=1032271795]
+layout_mode = 2
+texture_normal = ExtResource("7_ti6yw")
+texture_pressed = ExtResource("8_cefqh")
+
+[node name="Numero4" type="TextureButton" parent="Centrar/Panel/Margen/Contenido/CenterContainer/Teclado" unique_id=872783218]
+layout_mode = 2
+texture_normal = ExtResource("9_dsmlm")
+texture_pressed = ExtResource("10_j1c6f")
+
+[node name="Numero5" type="TextureButton" parent="Centrar/Panel/Margen/Contenido/CenterContainer/Teclado" unique_id=1910369215]
+layout_mode = 2
+texture_normal = ExtResource("11_li0pa")
+texture_pressed = ExtResource("12_jamm3")
+
+[node name="Numero6" type="TextureButton" parent="Centrar/Panel/Margen/Contenido/CenterContainer/Teclado" unique_id=154941945]
+layout_mode = 2
+texture_normal = ExtResource("13_n5vdh")
+texture_pressed = ExtResource("14_vo5bv")
+
+[node name="Numero7" type="TextureButton" parent="Centrar/Panel/Margen/Contenido/CenterContainer/Teclado" unique_id=533882937]
+layout_mode = 2
+texture_normal = ExtResource("15_ebnci")
+texture_pressed = ExtResource("16_3wer0")
+
+[node name="Numero8" type="TextureButton" parent="Centrar/Panel/Margen/Contenido/CenterContainer/Teclado" unique_id=923809998]
+layout_mode = 2
+texture_normal = ExtResource("17_a0l1s")
+texture_pressed = ExtResource("18_xm1xd")
+
+[node name="Numero9" type="TextureButton" parent="Centrar/Panel/Margen/Contenido/CenterContainer/Teclado" unique_id=58394632]
+layout_mode = 2
+texture_normal = ExtResource("19_j1had")
+texture_pressed = ExtResource("20_pswwu")
+
+[node name="Control" type="Control" parent="Centrar/Panel/Margen/Contenido/CenterContainer/Teclado" unique_id=29987620]
+layout_mode = 2
+
+[node name="TextureRect10" type="TextureButton" parent="Centrar/Panel/Margen/Contenido/CenterContainer/Teclado" unique_id=376122090]
+layout_mode = 2
+texture_normal = ExtResource("21_lxid5")
+texture_pressed = ExtResource("22_ak3y1")
+
+[node name="Acciones" type="HBoxContainer" parent="Centrar/Panel/Margen/Contenido" unique_id=2051003703]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Borrar" type="Button" parent="Centrar/Panel/Margen/Contenido/Acciones" unique_id=1800831297]
+layout_mode = 2
+text = "Borrar"
+
+[node name="Aceptar" type="Button" parent="Centrar/Panel/Margen/Contenido/Acciones" unique_id=470316371]
+layout_mode = 2
+text = "Confirmar"
