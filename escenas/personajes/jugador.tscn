@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://crpw1hyau8s1m"]
 
 [ext_resource type="Texture2D" uid="uid://dmx2o7rhhxan" path="res://assets/personajes/nova.png" id="1_u120h"]
+[ext_resource type="Script" uid="uid://6ybq5v2rpnnk" path="res://scripts/personajes/jugador.gd" id="1_x8qsx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ty0te"]
 size = Vector2(40, 54)
@@ -101,6 +102,7 @@ animations = [{
 }]
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1301606665]
+script = ExtResource("1_x8qsx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=541172667]
 position = Vector2(-2, 3)
