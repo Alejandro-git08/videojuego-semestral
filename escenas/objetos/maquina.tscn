@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dm7xy6iqj6fgf"]
 
+[ext_resource type="Script" uid="uid://bwxoj4iqmw1oo" path="res://scripts/objetos/maquina.gd" id="1_imf7b"]
 [ext_resource type="Texture2D" uid="uid://ckbes2tfublf3" path="res://assets/objetos/maquina/maquina.png" id="1_p4v73"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ir1vx"]
@@ -22,11 +23,14 @@ radius = 28.0
 height = 84.0
 
 [node name="maquina" type="Node2D" unique_id=489206796]
+script = ExtResource("1_imf7b")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1979942016]
 sprite_frames = SubResource("SpriteFrames_ty0te")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=781809544]
+collision_layer = 0
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2104961198]
 shape = SubResource("CapsuleShape2D_uj04i")

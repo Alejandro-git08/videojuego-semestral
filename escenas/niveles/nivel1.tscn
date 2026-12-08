@@ -202,7 +202,7 @@ position = Vector2(1117, 385)
 [node name="Jugador" parent="." unique_id=1301606665 instance=ExtResource("6_fs5jn")]
 position = Vector2(35, 479)
 
-[node name="CharacterBody2D2" parent="." unique_id=1623968555 instance=ExtResource("7_pk5oj")]
+[node name="enemigo" parent="." unique_id=1623968555 instance=ExtResource("7_pk5oj")]
 position = Vector2(292, 449)
 distancia_izquierda = 30.0
 distancia_derecha = 30.0
