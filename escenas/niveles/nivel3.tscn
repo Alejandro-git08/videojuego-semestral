@@ -103,4 +103,4 @@ tile_map_data = PackedByteArray("AAD6//z/AAACAAAAAAD6//3/AAACAAEAAAD6//7/AAACAAI
 tile_set = SubResource("TileSet_t2wpr")
 
 [node name="CharacterBody2D" parent="." unique_id=1301606665 instance=ExtResource("2_0om26")]
-position = Vector2(13, 228)
+position = Vector2(11, 224)
