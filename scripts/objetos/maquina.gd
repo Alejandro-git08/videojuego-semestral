@@ -1,4 +1,3 @@
-
 extends Node2D
 
 signal operacion_resuelta(valor: int)

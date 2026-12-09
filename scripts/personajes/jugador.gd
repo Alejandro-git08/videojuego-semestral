@@ -18,7 +18,6 @@ var gravedad: float = ProjectSettings.get_setting(
     "physics/2d/default_gravity"
 )
 
-
 func _ready() -> void:
 	vida = vida_maxima
 	detector_danio.body_entered.connect(_on_detector_danio_body_entered)
