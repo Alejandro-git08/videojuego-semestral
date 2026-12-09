@@ -2,6 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://csh6ex3a05ojc" path="res://assets/tileset/mundo-1/tileset_mundo1.png" id="1_6tp67"]
 [ext_resource type="PackedScene" uid="uid://crpw1hyau8s1m" path="res://escenas/personajes/jugador.tscn" id="2_djlrf"]
+[ext_resource type="PackedScene" uid="uid://bahvdxx7urr4y" path="res://escenas/objetos/puerta_verdadera.tscn" id="3_aut7t"]
+[ext_resource type="PackedScene" uid="uid://dabihesudmp2v" path="res://escenas/objetos/puerta_falsa.tscn" id="4_va15h"]
+[ext_resource type="PackedScene" uid="uid://dm7xy6iqj6fgf" path="res://escenas/objetos/maquina.tscn" id="5_f3nfr"]
+[ext_resource type="PackedScene" uid="uid://cq6swr7mkw8ak" path="res://escenas/objetos/cofre.tscn" id="6_4o4wv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_k8jqw"]
 texture = ExtResource("1_6tp67")
@@ -137,3 +141,18 @@ tile_set = SubResource("TileSet_t2wpr")
 
 [node name="CharacterBody2D" parent="." unique_id=1301606665 instance=ExtResource("2_djlrf")]
 position = Vector2(148, -34)
+
+[node name="puerta_verdadera" parent="." unique_id=952390195 instance=ExtResource("3_aut7t")]
+position = Vector2(982, -17)
+
+[node name="puerta_falsa" parent="." unique_id=733288839 instance=ExtResource("4_va15h")]
+position = Vector2(944, -256)
+
+[node name="maquina" parent="." unique_id=489206796 instance=ExtResource("5_f3nfr")]
+position = Vector2(524, 0)
+
+[node name="cofre" parent="." unique_id=681332654 instance=ExtResource("6_4o4wv")]
+position = Vector2(728, 17)
+
+[node name="cofre2" parent="." unique_id=1988716468 instance=ExtResource("6_4o4wv")]
+position = Vector2(417, -110)
