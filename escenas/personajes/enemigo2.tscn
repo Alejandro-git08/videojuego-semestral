@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://dch08flxfbd8n"]
+
+[ext_resource type="Script" uid="uid://cxkldsl0eow2v" path="res://scripts/personajes/enemigo_1.gd" id="1_xpqom"]
+[ext_resource type="Texture2D" uid="uid://rh7mo28ysweb" path="res://assets/enemigos/oruga_tinta.png" id="2_xpqom"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xy7iq"]
+atlas = ExtResource("2_xpqom")
+region = Rect2(0, 0, 52, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_prory"]
+atlas = ExtResource("2_xpqom")
+region = Rect2(52, 0, 52, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lnjp3"]
+atlas = ExtResource("2_xpqom")
+region = Rect2(104, 0, 52, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nlvfp"]
+atlas = ExtResource("2_xpqom")
+region = Rect2(156, 0, 52, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nlvfp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xy7iq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_prory")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lnjp3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nlvfp")
+}],
+"loop": 1,
+"name": &"caminar",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hvh2g"]
+size = Vector2(49, 28)
+
+[node name="enemigo" type="CharacterBody2D" unique_id=2124471099 groups=["enemigos"]]
+collision_layer = 4
+script = ExtResource("1_xpqom")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1466726897]
+sprite_frames = SubResource("SpriteFrames_nlvfp")
+animation = &"caminar"
+frame_progress = 0.33441076
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=214707234]
+position = Vector2(-1.5, 0)
+shape = SubResource("RectangleShape2D_hvh2g")

@@ -14,6 +14,8 @@ func _ready():
 	conectar_botones_niveles()
 
 	# Conectar los botones
+	$atras.pressed.connect(_volver_inicio)
+	
 	$mundo1.pressed.connect(func(): alternar_mundo(1))
 	$mundo2.pressed.connect(func(): alternar_mundo(2))
 	$mundo3.pressed.connect(func(): alternar_mundo(3))
@@ -89,3 +91,6 @@ func abrir_nivel(numero):
 		get_tree().change_scene_to_file(ruta)
 	else:
 		print("No existe la escena: ", ruta)
+		
+func _volver_inicio() -> void:
+	get_tree().change_scene_to_file("res://escenas/menus/inicio.tscn")

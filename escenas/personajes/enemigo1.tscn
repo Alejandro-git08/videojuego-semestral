@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://q7fgd8etl1wb"]
+
+[ext_resource type="Script" uid="uid://cxkldsl0eow2v" path="res://scripts/personajes/enemigo_1.gd" id="1_gtqc4"]
+[ext_resource type="Texture2D" uid="uid://di6eysbm0obyx" path="res://assets/enemigos/borroncito.png" id="1_yoojv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gtqc4"]
+atlas = ExtResource("1_yoojv")
+region = Rect2(0, 0, 32, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2syre"]
+atlas = ExtResource("1_yoojv")
+region = Rect2(32, 0, 32, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rm8do"]
+atlas = ExtResource("1_yoojv")
+region = Rect2(64, 0, 32, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mh706"]
+atlas = ExtResource("1_yoojv")
+region = Rect2(96, 0, 32, 34)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ty0te"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gtqc4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2syre")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rm8do")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mh706")
+}],
+"loop": 1,
+"name": &"caminar",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ty0te"]
+size = Vector2(32, 30)
+
+[node name="enemigo" type="CharacterBody2D" unique_id=1623968555 groups=["enemigos"]]
+collision_layer = 4
+script = ExtResource("1_gtqc4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1169932494]
+sprite_frames = SubResource("SpriteFrames_ty0te")
+animation = &"caminar"
+frame_progress = 0.808323
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=834839854]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_ty0te")
