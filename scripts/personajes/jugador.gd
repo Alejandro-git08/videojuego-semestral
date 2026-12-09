@@ -11,6 +11,11 @@ signal sin_vidas
 @onready var animacion: AnimatedSprite2D = $AnimatedSprite2D
 @onready var detector_danio: Area2D = $DetectorDanio
 
+@export var limite_caida: float = 600.0
+
+var posicion_inicial: Vector2
+var cayendo_al_vacio: bool = false
+
 var vida: int = 3
 var invulnerable: bool = false
 
@@ -20,6 +25,7 @@ var gravedad: float = ProjectSettings.get_setting(
 
 func _ready() -> void:
 	vida = vida_maxima
+	posicion_inicial = global_position
 	detector_danio.body_entered.connect(_on_detector_danio_body_entered)
 
 
@@ -61,33 +67,29 @@ func _physics_process(delta: float) -> void:
 		animacion.flip_h = direccion < 0
 
 	move_and_slide()
+	
+	if global_position.y > limite_caida and not cayendo_al_vacio:
+		caer_al_vacio()
 
 
 func recibir_danio() -> void:
-
 	if invulnerable or vida <= 0:
 		return
 
 	vida -= 1
 
-	# Actualizar corazones
 	var interfaz = get_tree().get_first_node_in_group("interfaz")
-
 	if interfaz:
 		interfaz.actualizar_vida(vida)
 
 	print("Vida restante: ", vida)
 
-	# Comprobar muerte
 	if vida <= 0:
 		sin_vidas.emit()
 		return
 
-	# Activar invulnerabilidad
 	invulnerable = true
-
 	await get_tree().create_timer(tiempo_invulnerable).timeout
-
 	invulnerable = false
 	
 func _on_detector_danio_body_entered(cuerpo: Node2D) -> void:
@@ -101,3 +103,20 @@ func _on_detector_danio_body_entered(cuerpo: Node2D) -> void:
 		recibir_danio()
 	else:
 		print("El objeto no pertenece al grupo enemigos")
+		
+
+func caer_al_vacio() -> void:
+	if cayendo_al_vacio or vida <= 0:
+		return
+
+	cayendo_al_vacio = true
+
+	# Pierde una vida y actualiza los corazones
+	recibir_danio()
+
+	# Si todavía tiene vidas, regresa al inicio
+	if vida > 0:
+		global_position = posicion_inicial
+		velocity = Vector2.ZERO
+
+	cayendo_al_vacio = false

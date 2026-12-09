@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://vsgbitunbt5x"]
+
+[ext_resource type="Script" uid="uid://c7txykkovm5d4" path="res://scripts/personajes/enemigo_2.gd" id="1_sfflw"]
+[ext_resource type="Texture2D" uid="uid://mf7pj1w0v3r3" path="res://assets/enemigos/medusa_tinta.png" id="2_sfflw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wrqbd"]
+atlas = ExtResource("2_sfflw")
+region = Rect2(0, 0, 38, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hjfl3"]
+atlas = ExtResource("2_sfflw")
+region = Rect2(38, 0, 38, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8et6a"]
+atlas = ExtResource("2_sfflw")
+region = Rect2(76, 0, 38, 44)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gat2c"]
+atlas = ExtResource("2_sfflw")
+region = Rect2(114, 0, 38, 44)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nlvfp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wrqbd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hjfl3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8et6a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gat2c")
+}],
+"loop": 1,
+"name": &"flotar",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hvh2g"]
+size = Vector2(33, 39)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ty0te"]
+radius = 129.38702
+
+[node name="enemigo" type="CharacterBody2D" unique_id=2124471099 groups=["enemigos"]]
+collision_layer = 4
+script = ExtResource("1_sfflw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1466726897]
+sprite_frames = SubResource("SpriteFrames_nlvfp")
+animation = &"flotar"
+frame = 3
+frame_progress = 0.2744012
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=214707234]
+position = Vector2(-0.5, 1.5)
+shape = SubResource("RectangleShape2D_hvh2g")
+
+[node name="Deteccion" type="Area2D" parent="." unique_id=1662973950]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Deteccion" unique_id=714655204]
+shape = SubResource("CircleShape2D_ty0te")
+
+[node name="TimerDisparo" type="Timer" parent="." unique_id=1320924816]
