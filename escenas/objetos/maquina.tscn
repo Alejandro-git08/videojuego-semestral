@@ -29,6 +29,8 @@ script = ExtResource("1_imf7b")
 sprite_frames = SubResource("SpriteFrames_ty0te")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=781809544]
+collision_layer = 0
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2104961198]
 shape = SubResource("CapsuleShape2D_uj04i")
