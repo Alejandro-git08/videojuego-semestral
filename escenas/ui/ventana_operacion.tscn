@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://s107ks8mv2do"]
 
 [ext_resource type="Texture2D" uid="uid://cv47et6u7287x" path="res://assets/ui/panel_operacion_9slice.png" id="1_8t30k"]
-[ext_resource type="Script" uid="uid://685tr5wmqdkt" path="res://scripts/objetos/ventana_operacion.gd" id="2_bgujk"]
+[ext_resource type="Script" uid="uid://685tr5wmqdkt" path="res://escenas/ui/ventana_operacion.gd" id="2_bgujk"]
 [ext_resource type="Texture2D" uid="uid://clkm1jicj7b44" path="res://assets/ui/slot_empty.png" id="2_keja8"]
 [ext_resource type="Texture2D" uid="uid://dhdn0mok5uot0" path="res://assets/ui/key_1.png" id="3_bgujk"]
 [ext_resource type="Texture2D" uid="uid://bmu0h0pbi6lkc" path="res://assets/ui/key_1_down.png" id="4_fmq24"]
@@ -23,7 +23,6 @@
 [ext_resource type="Texture2D" uid="uid://crw8r2wfxgx1w" path="res://assets/ui/key_9_down.png" id="20_pswwu"]
 [ext_resource type="Texture2D" uid="uid://dthniu4qb1euh" path="res://assets/ui/key_0.png" id="21_lxid5"]
 [ext_resource type="Texture2D" uid="uid://dq0nd4oeipagi" path="res://assets/ui/key_0_down.png" id="22_ak3y1"]
-[ext_resource type="Texture2D" uid="uid://djy4y8l1ie5lc" path="res://assets/ui/btn_pause.png" id="24_bgujk"]
 
 [node name="VentanaOperacion" type="Control" unique_id=1239305430]
 layout_mode = 3
@@ -166,7 +165,7 @@ texture_pressed = ExtResource("20_pswwu")
 [node name="Control" type="Control" parent="Centrar/Panel/Margen/Contenido/CenterContainer/Teclado" unique_id=29987620]
 layout_mode = 2
 
-[node name="Numero0" type="TextureButton" parent="Centrar/Panel/Margen/Contenido/CenterContainer/Teclado" unique_id=376122090]
+[node name="TextureRect10" type="TextureButton" parent="Centrar/Panel/Margen/Contenido/CenterContainer/Teclado" unique_id=376122090]
 layout_mode = 2
 texture_normal = ExtResource("21_lxid5")
 texture_pressed = ExtResource("22_ak3y1")
@@ -175,10 +174,6 @@ texture_pressed = ExtResource("22_ak3y1")
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
-
-[node name="BotonCerrar" type="TextureButton" parent="Centrar/Panel/Margen/Contenido/Acciones" unique_id=1870664945]
-layout_mode = 2
-texture_normal = ExtResource("24_bgujk")
 
 [node name="Borrar" type="Button" parent="Centrar/Panel/Margen/Contenido/Acciones" unique_id=1800831297]
 layout_mode = 2

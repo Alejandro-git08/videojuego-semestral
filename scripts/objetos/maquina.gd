@@ -1,4 +1,3 @@
-
 extends Node2D
 
 signal operacion_resuelta(valor: int)
@@ -21,99 +20,72 @@ func _ready() -> void:
 
 
 func _al_entrar(body: Node2D) -> void:
-	if body.is_in_group("jugador"):
+	if body is CharacterBody2D:
 		jugador_cerca = true
+		print("Jugador cerca de la máquina")
 
 
 func _al_salir(body: Node2D) -> void:
-	if body.is_in_group("jugador"):
+	if body is CharacterBody2D:
 		jugador_cerca = false
+		print("Jugador lejos de la máquina")
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("interactuar"):
-		return
-
 	if not jugador_cerca:
 		return
 
 	if maquina_resuelta or ventana_abierta:
 		return
 
-	_abrir_ventana()
+	if event.is_action_pressed("interactuar"):
+		_abrir_ventana()
 
 
 func _abrir_ventana() -> void:
 	ventana_abierta = true
 
-	# Crear la interfaz antes de pausar el juego
+	# Crear la capa de interfaz
 	capa_ui = CanvasLayer.new()
-	capa_ui.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	get_tree().current_scene.add_child(capa_ui)
 
-	var ventana: Control = VENTANA_OPERACION.instantiate()
-	ventana.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+	# Crear la ventana
+	var ventana = VENTANA_OPERACION.instantiate()
 	capa_ui.add_child(ventana)
 
-	# Encontrar el nodo que tiene ventana_operacion.gd
-	var panel = buscar_panel(ventana) as NinePatchRect
+	# Buscar el Panel que tiene el script de operaciones
+	var panel = ventana.find_child("Panel", true, false)
 
 	if panel == null:
-		push_error("No se encontró el panel de operaciones.")
-		_cerrar_interfaz()
+		push_error("No se encontró el nodo Panel.")
+		ventana_abierta = false
+		capa_ui.queue_free()
+		capa_ui = null
 		return
 
-	var numeros: Array[int] = get_tree().current_scene.obtener_numeros_cofres()
-
+	# Configurar la operación
 	panel.configurar_operacion(
 		texto_operacion,
-		respuesta_esperada,
-		numeros
+		respuesta_esperada
 	)
 
-	panel.ventana_cerrada.connect(_cerrar_interfaz)
+	# Conectar la señal de respuesta correcta
 	panel.operacion_completada.connect(_al_completar_operacion)
 
-	# Pausar todo el juego
-	get_tree().paused = true
-
-	print("Juego pausado. Ventana de operación abierta.")
+	print("Ventana de operación abierta")
 
 
-func _al_completar_operacion(_valor: int) -> void:
-	print("¡Máquina resuelta!")
-
-	if maquina_resuelta:
-		return
+func _al_completar_operacion(valor: int) -> void:
+	print("¡Máquina resuelta! Dígito obtenido: ", valor)
 
 	maquina_resuelta = true
+	ventana_abierta = false
 
-	get_tree().current_scene.registrar_maquina_completada()
+	# Emitir el dígito obtenido
+	operacion_resuelta.emit(valor)
 
-	_cerrar_interfaz()
-
-
-func _cerrar_interfaz() -> void:
-	# Liberar la ventana
+	# Cerrar la interfaz
 	if is_instance_valid(capa_ui):
 		capa_ui.queue_free()
 
 	capa_ui = null
-	ventana_abierta = false
-
-	# Reanudar el juego
-	get_tree().paused = false
-
-	print("Juego reanudado. Interfaz cerrada.")
-	
-func buscar_panel(nodo: Node) -> Node:
-	if nodo.has_method("configurar_operacion"):
-		return nodo
-
-	for hijo in nodo.get_children():
-		var resultado = buscar_panel(hijo)
-
-		if resultado != null:
-			return resultado
-
-	return null

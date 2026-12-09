@@ -101,11 +101,7 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_w4mfu"]
-size = Vector2(49, 54)
-
-[node name="jugador" type="CharacterBody2D" unique_id=1301606665 groups=["jugador"]]
-collision_layer = 2
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1301606665]
 script = ExtResource("1_x8qsx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=541172667]
