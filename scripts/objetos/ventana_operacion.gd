@@ -1,6 +1,8 @@
+
 extends NinePatchRect
 
 signal operacion_completada(valor: int)
+signal ventana_cerrada
 
 @export var texto_operacion: String = "3 + 2 = ?"
 @export var respuesta_esperada: int = 5
@@ -17,8 +19,11 @@ signal operacion_completada(valor: int)
 
 @onready var boton_borrar: Button = $Margen/Contenido/Acciones/Borrar
 @onready var boton_aceptar: Button = $Margen/Contenido/Acciones/Aceptar
+@onready var boton_cerrar: TextureButton = $Margen/Contenido/Acciones/BotonCerrar
 
 var respuesta_actual: String = ""
+var numeros_disponibles: Array[int] = []
+
 
 func _ready() -> void:
 	operacion_label.text = texto_operacion
@@ -28,18 +33,28 @@ func _ready() -> void:
 
 		if boton != null:
 			boton.pressed.connect(_agregar_digito.bind(numero))
-		else:
-			push_warning("No se encontró el botón Numero" + str(numero))
 
 	boton_borrar.pressed.connect(_borrar_digito)
 	boton_aceptar.pressed.connect(_comprobar_respuesta)
+	boton_cerrar.pressed.connect(_cerrar_ventana)
 
+	_actualizar_teclado()
 	_actualizar_casillas()
 
 
+func _actualizar_teclado() -> void:
+	for numero in range(10):
+		var boton = teclado.get_node_or_null("Numero" + str(numero))
+
+		if boton != null:
+			boton.visible = numeros_disponibles.has(numero)
+
+
 func _agregar_digito(numero: int) -> void:
-	# Máximo tres dígitos
 	if respuesta_actual.length() >= 3:
+		return
+
+	if not numeros_disponibles.has(numero):
 		return
 
 	respuesta_actual += str(numero)
@@ -81,9 +96,21 @@ func _comprobar_respuesta() -> void:
 		_actualizar_casillas()
 
 
-func configurar_operacion(enunciado: String, resultado: int) -> void:
+func _cerrar_ventana() -> void:
+	ventana_cerrada.emit()
+
+
+func configurar_operacion(
+	enunciado: String,
+	resultado: int,
+	numeros: Array[int]
+) -> void:
 	texto_operacion = enunciado
 	respuesta_esperada = resultado
+	numeros_disponibles = numeros.duplicate()
+
 	operacion_label.text = texto_operacion
 	respuesta_actual = ""
+
+	_actualizar_teclado()
 	_actualizar_casillas()

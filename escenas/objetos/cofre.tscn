@@ -1,32 +1,54 @@
 [gd_scene format=3 uid="uid://cq6swr7mkw8ak"]
 
+[ext_resource type="Script" uid="uid://dnqc3xiaqdy58" path="res://scripts/objetos/cofre.gd" id="1_3dl5x"]
 [ext_resource type="Texture2D" uid="uid://10d3dhcdq18i" path="res://assets/objetos/cofre/cofre.png" id="1_cdi0l"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_aie4e"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_cprns"]
+atlas = ExtResource("1_cdi0l")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3dl5x"]
+atlas = ExtResource("1_cdi0l")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hf8l"]
 atlas = ExtResource("1_cdi0l")
 region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_ty0te"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_w4mfu"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_aie4e")
+"texture": SubResource("AtlasTexture_cprns")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3dl5x")
+}],
+"loop": 2,
+"name": &"abrir",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3hf8l")
 }],
 "loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_w4mfu"]
-size = Vector2(35, 29)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ahog"]
+size = Vector2(32, 22)
 
-[node name="cofre" type="Node2D" unique_id=681332654]
+[node name="Area2D" type="Area2D" unique_id=133781713]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_3dl5x")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=82279583]
-sprite_frames = SubResource("SpriteFrames_ty0te")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1317090307]
+sprite_frames = SubResource("SpriteFrames_w4mfu")
+animation = &"abrir"
 
-[node name="Area2D" type="Area2D" parent="." unique_id=250511209]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=85409589]
-position = Vector2(-0.5, 4)
-shape = SubResource("RectangleShape2D_w4mfu")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1540290649]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_3ahog")

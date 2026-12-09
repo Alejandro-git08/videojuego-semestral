@@ -15,41 +15,24 @@ var maquina_resuelta: bool = false
 var capa_ui: CanvasLayer
 
 
-
 func _ready() -> void:
-	print("Máquina preparada: ", name)
-
-	print("Area2D encontrado: ", $Area2D != null)
-	print("Monitoring: ", $Area2D.monitoring)
-	print("Collision Layer: ", $Area2D.collision_layer)
-	print("Collision Mask: ", $Area2D.collision_mask)
-
 	$Area2D.body_entered.connect(_al_entrar)
 	$Area2D.body_exited.connect(_al_salir)
 
 
 func _al_entrar(body: Node2D) -> void:
-	print("ALGO ENTRÓ EN LA MÁQUINA: ", body.name)
-	print("¿Es CharacterBody2D?: ", body is CharacterBody2D)
-	print("¿Pertenece al grupo jugador?: ", body.is_in_group("jugador"))
-
 	if body.is_in_group("jugador"):
 		jugador_cerca = true
-		print("¡JUGADOR DETECTADO! Puedes interactuar.")
 
 
 func _al_salir(body: Node2D) -> void:
-	print("ALGO SALIÓ DE LA MÁQUINA: ", body.name)
-
 	if body.is_in_group("jugador"):
 		jugador_cerca = false
-		print("Jugador lejos de la máquina")
-
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("interactuar"):
-		print("Se presionó la tecla de interactuar")
+	if not event.is_action_pressed("interactuar"):
+		return
 
 	if not jugador_cerca:
 		return
@@ -57,64 +40,80 @@ func _unhandled_input(event: InputEvent) -> void:
 	if maquina_resuelta or ventana_abierta:
 		return
 
-	if event.is_action_pressed("interactuar"):
-		_abrir_ventana()
-	
-	
-	if not jugador_cerca:
-		return
-
-	if maquina_resuelta or ventana_abierta:
-		return
-
-	if event.is_action_pressed("interactuar"):
-		_abrir_ventana()
-
+	_abrir_ventana()
 
 
 func _abrir_ventana() -> void:
 	ventana_abierta = true
 
-	# Crear la capa de interfaz
+	# Crear la interfaz antes de pausar el juego
 	capa_ui = CanvasLayer.new()
+	capa_ui.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	get_tree().current_scene.add_child(capa_ui)
 
-	# Instanciar la ventana
 	var ventana: Control = VENTANA_OPERACION.instantiate()
+	ventana.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	capa_ui.add_child(ventana)
 
-	# Buscar el NinePatchRect que contiene el script
-	var panel = ventana.find_child("Panel", true, false)
+	# Encontrar el nodo que tiene ventana_operacion.gd
+	var panel = buscar_panel(ventana) as NinePatchRect
 
 	if panel == null:
-		push_error("No se encontró el nodo NinePatchRect.")
-		ventana_abierta = false
-		capa_ui.queue_free()
-		capa_ui = null
+		push_error("No se encontró el panel de operaciones.")
+		_cerrar_interfaz()
 		return
 
-	# Configurar la operación
+	var numeros: Array[int] = get_tree().current_scene.obtener_numeros_cofres()
+
 	panel.configurar_operacion(
 		texto_operacion,
-		respuesta_esperada
+		respuesta_esperada,
+		numeros
 	)
 
-	# Conectar la señal
+	panel.ventana_cerrada.connect(_cerrar_interfaz)
 	panel.operacion_completada.connect(_al_completar_operacion)
 
-	print("Ventana de operación abierta")
+	# Pausar todo el juego
+	get_tree().paused = true
+
+	print("Juego pausado. Ventana de operación abierta.")
 
 
+func _al_completar_operacion(_valor: int) -> void:
+	print("¡Máquina resuelta!")
 
-func _al_completar_operacion(valor: int) -> void:
-	print("¡Máquina resuelta! Dígito obtenido: ", valor)
+	if maquina_resuelta:
+		return
 
 	maquina_resuelta = true
-	ventana_abierta = false
 
-	operacion_resuelta.emit(valor)
+	get_tree().current_scene.registrar_maquina_completada()
 
+	_cerrar_interfaz()
+
+
+func _cerrar_interfaz() -> void:
+	# Liberar la ventana
 	if is_instance_valid(capa_ui):
 		capa_ui.queue_free()
 
 	capa_ui = null
+	ventana_abierta = false
+
+	# Reanudar el juego
+	get_tree().paused = false
+
+	print("Juego reanudado. Interfaz cerrada.")
+	
+func buscar_panel(nodo: Node) -> Node:
+	if nodo.has_method("configurar_operacion"):
+		return nodo
+
+	for hijo in nodo.get_children():
+		var resultado = buscar_panel(hijo)
+
+		if resultado != null:
+			return resultado
+
+	return null

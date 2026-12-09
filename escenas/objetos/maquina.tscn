@@ -24,6 +24,8 @@ height = 84.0
 
 [node name="maquina" type="Node2D" unique_id=489206796]
 script = ExtResource("1_imf7b")
+texto_operacion = null
+respuesta_esperada = null
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1979942016]
 sprite_frames = SubResource("SpriteFrames_ty0te")

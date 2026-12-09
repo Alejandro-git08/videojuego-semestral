@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://crw8r2wfxgx1w" path="res://assets/ui/key_9_down.png" id="20_pswwu"]
 [ext_resource type="Texture2D" uid="uid://dthniu4qb1euh" path="res://assets/ui/key_0.png" id="21_lxid5"]
 [ext_resource type="Texture2D" uid="uid://dq0nd4oeipagi" path="res://assets/ui/key_0_down.png" id="22_ak3y1"]
+[ext_resource type="Texture2D" uid="uid://djy4y8l1ie5lc" path="res://assets/ui/btn_pause.png" id="24_bgujk"]
 
 [node name="VentanaOperacion" type="Control" unique_id=1239305430]
 layout_mode = 3
@@ -165,7 +166,7 @@ texture_pressed = ExtResource("20_pswwu")
 [node name="Control" type="Control" parent="Centrar/Panel/Margen/Contenido/CenterContainer/Teclado" unique_id=29987620]
 layout_mode = 2
 
-[node name="TextureRect10" type="TextureButton" parent="Centrar/Panel/Margen/Contenido/CenterContainer/Teclado" unique_id=376122090]
+[node name="Numero0" type="TextureButton" parent="Centrar/Panel/Margen/Contenido/CenterContainer/Teclado" unique_id=376122090]
 layout_mode = 2
 texture_normal = ExtResource("21_lxid5")
 texture_pressed = ExtResource("22_ak3y1")
@@ -174,6 +175,10 @@ texture_pressed = ExtResource("22_ak3y1")
 layout_mode = 2
 theme_override_constants/separation = 12
 alignment = 1
+
+[node name="BotonCerrar" type="TextureButton" parent="Centrar/Panel/Margen/Contenido/Acciones" unique_id=1870664945]
+layout_mode = 2
+texture_normal = ExtResource("24_bgujk")
 
 [node name="Borrar" type="Button" parent="Centrar/Panel/Margen/Contenido/Acciones" unique_id=1800831297]
 layout_mode = 2
