@@ -1,27 +1,6 @@
 [gd_scene format=3 uid="uid://bahvdxx7urr4y"]
 
 [ext_resource type="Texture2D" uid="uid://boorpw7ar2nyt" path="res://assets/objetos/puerta verdadera/puerta_verdadera.png" id="1_f2t0v"]
-[ext_resource type="Script" uid="uid://dbneuwpq8lbhi" path="res://scripts/objetos/puerta_verdadera.gd" id="1_wtpi2"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4b4ar"]
-atlas = ExtResource("1_f2t0v")
-region = Rect2(68, 0, 68, 98)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wtpi2"]
-atlas = ExtResource("1_f2t0v")
-region = Rect2(136, 0, 68, 98)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2x6l3"]
-atlas = ExtResource("1_f2t0v")
-region = Rect2(204, 0, 68, 98)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7bmkt"]
-atlas = ExtResource("1_f2t0v")
-region = Rect2(272, 0, 68, 98)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bobjv"]
-atlas = ExtResource("1_f2t0v")
-region = Rect2(340, 0, 68, 98)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bhtm8"]
 atlas = ExtResource("1_f2t0v")
@@ -29,26 +8,6 @@ region = Rect2(0, 0, 68, 98)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ty0te"]
 animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4b4ar")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wtpi2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2x6l3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7bmkt")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bobjv")
-}],
-"loop": 2,
-"name": &"abrir",
-"speed": 5.0
-}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_bhtm8")
@@ -63,14 +22,11 @@ radius = 43.0
 height = 124.0
 
 [node name="puerta_verdadera" type="Node2D" unique_id=952390195]
-script = ExtResource("1_wtpi2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=675403111]
 sprite_frames = SubResource("SpriteFrames_ty0te")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1908028063]
-collision_layer = 0
-collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1824712208]
 shape = SubResource("CapsuleShape2D_p5viw")
