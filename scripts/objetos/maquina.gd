@@ -11,6 +11,7 @@ const VENTANA_OPERACION = preload("res://escenas/ui/ventana_operacion.tscn")
 var jugador_cerca: bool = false
 var ventana_abierta: bool = false
 var maquina_resuelta: bool = false
+@onready var animacion: AnimatedSprite2D = $AnimatedSprite2D
 
 var capa_ui: CanvasLayer
 
@@ -18,6 +19,7 @@ var capa_ui: CanvasLayer
 func _ready() -> void:
 	$Area2D.body_entered.connect(_al_entrar)
 	$Area2D.body_exited.connect(_al_salir)
+	animacion.play("por_resolver")
 
 
 func _al_entrar(body: Node2D) -> void:
@@ -81,14 +83,22 @@ func _abrir_ventana() -> void:
 
 
 func _al_completar_operacion(_valor: int) -> void:
-	print("¡Máquina resuelta!")
-
 	if maquina_resuelta:
 		return
 
 	maquina_resuelta = true
 
-	get_tree().current_scene.registrar_maquina_completada()
+	print("¡Máquina resuelta!: ", name)
+
+	animacion.play("default")
+
+	var nivel = get_tree().current_scene
+
+	if nivel.has_method("registrar_maquina_completada"):
+		print("Enviando registro al nivel...")
+		nivel.registrar_maquina_completada()
+	else:
+		push_error("El nivel no tiene registrar_maquina_completada().")
 
 	_cerrar_interfaz()
 

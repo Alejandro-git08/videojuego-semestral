@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dqslxiyf1g4db"]
 
-[ext_resource type="Script" uid="uid://bxrwsw5uponfl" path="res://escenas/menus/inicio.gd" id="1_rehr4"]
+[ext_resource type="Script" uid="uid://bxrwsw5uponfl" path="res://scripts/menus/inicio.gd" id="1_rehr4"]
 [ext_resource type="Texture2D" uid="uid://d27eyp2nkf3rb" path="res://assets/fondos/fondo_menu_principal.png" id="2_d60n0"]
 [ext_resource type="Texture2D" uid="uid://ddirlpgqwcygu" path="res://assets/ui/boton_normal_9slice.png" id="3_3vgci"]
 [ext_resource type="Texture2D" uid="uid://4uwa1vra581i" path="res://assets/ui/logo_numeria.png" id="3_d60n0"]

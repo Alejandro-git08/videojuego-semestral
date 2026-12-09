@@ -7,6 +7,10 @@
 atlas = ExtResource("1_p4v73")
 region = Rect2(48, 0, 48, 64)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_imf7b"]
+atlas = ExtResource("1_p4v73")
+region = Rect2(0, 0, 48, 64)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_ty0te"]
 animations = [{
 "frames": [{
@@ -16,6 +20,14 @@ animations = [{
 "loop": 1,
 "name": &"default",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_imf7b")
+}],
+"loop": 1,
+"name": &"por_resolver",
+"speed": 5.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_uj04i"]
@@ -24,11 +36,10 @@ height = 84.0
 
 [node name="maquina" type="Node2D" unique_id=489206796]
 script = ExtResource("1_imf7b")
-texto_operacion = null
-respuesta_esperada = null
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1979942016]
 sprite_frames = SubResource("SpriteFrames_ty0te")
+animation = &"por_resolver"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=781809544]
 collision_layer = 0

@@ -72,4 +72,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not puede_interactuar:
 		return
 
-	get_tree().change_scene_to_file(siguiente_nivel)
+	get_viewport().set_input_as_handled()
+
+	# Actualizar el progreso del nivel
+	var nivel = get_tree().current_scene
+
+	if nivel.has_method("completar_nivel"):
+		nivel.completar_nivel()
+
+	# Cambiar al siguiente nivel
+	if siguiente_nivel != "":
+		get_tree().change_scene_to_file(siguiente_nivel)
+	else:
+		push_error("No se configuró la ruta del siguiente nivel.")

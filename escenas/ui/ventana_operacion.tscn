@@ -24,6 +24,9 @@
 [ext_resource type="Texture2D" uid="uid://dthniu4qb1euh" path="res://assets/ui/key_0.png" id="21_lxid5"]
 [ext_resource type="Texture2D" uid="uid://dq0nd4oeipagi" path="res://assets/ui/key_0_down.png" id="22_ak3y1"]
 [ext_resource type="Texture2D" uid="uid://djy4y8l1ie5lc" path="res://assets/ui/btn_pause.png" id="24_bgujk"]
+[ext_resource type="Texture2D" uid="uid://ddirlpgqwcygu" path="res://assets/ui/boton_normal_9slice.png" id="25_45hew"]
+[ext_resource type="Texture2D" uid="uid://ca3a4tcairnr4" path="res://assets/ui/boton_pressed_9slice.png" id="26_ti6yw"]
+[ext_resource type="Texture2D" uid="uid://r3skh6bfuq5i" path="res://assets/ui/boton_hover_9slice.png" id="27_cefqh"]
 
 [node name="VentanaOperacion" type="Control" unique_id=1239305430]
 layout_mode = 3
@@ -180,10 +183,44 @@ alignment = 1
 layout_mode = 2
 texture_normal = ExtResource("24_bgujk")
 
-[node name="Borrar" type="Button" parent="Centrar/Panel/Margen/Contenido/Acciones" unique_id=1800831297]
+[node name="Borrar" type="TextureButton" parent="Centrar/Panel/Margen/Contenido/Acciones" unique_id=946777585]
 layout_mode = 2
+texture_normal = ExtResource("25_45hew")
+texture_pressed = ExtResource("26_ti6yw")
+texture_hover = ExtResource("27_cefqh")
+
+[node name="Label" type="Label" parent="Centrar/Panel/Margen/Contenido/Acciones/Borrar" unique_id=812496231]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.5
+offset_top = -11.5
+offset_right = 25.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
 text = "Borrar"
 
-[node name="Aceptar" type="Button" parent="Centrar/Panel/Margen/Contenido/Acciones" unique_id=470316371]
+[node name="Aceptar" type="TextureButton" parent="Centrar/Panel/Margen/Contenido/Acciones" unique_id=1335856847]
 layout_mode = 2
-text = "Confirmar"
+texture_normal = ExtResource("25_45hew")
+texture_pressed = ExtResource("26_ti6yw")
+texture_hover = ExtResource("27_cefqh")
+
+[node name="Label" type="Label" parent="Centrar/Panel/Margen/Contenido/Acciones/Aceptar" unique_id=2056613704]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.5
+offset_top = -11.5
+offset_right = 30.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Aceptar"

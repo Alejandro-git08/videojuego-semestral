@@ -11,7 +11,7 @@ signal sin_vidas
 @onready var animacion: AnimatedSprite2D = $AnimatedSprite2D
 @onready var detector_danio: Area2D = $DetectorDanio
 
-@export var limite_caida: float = 600.0
+@export var limite_caida: float = 800.0
 
 var posicion_inicial: Vector2
 var cayendo_al_vacio: bool = false

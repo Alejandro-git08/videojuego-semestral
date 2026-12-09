@@ -17,8 +17,8 @@ signal ventana_cerrada
 
 @onready var teclado: GridContainer = $Margen/Contenido/CenterContainer/Teclado
 
-@onready var boton_borrar: Button = $Margen/Contenido/Acciones/Borrar
-@onready var boton_aceptar: Button = $Margen/Contenido/Acciones/Aceptar
+@onready var boton_borrar: TextureButton = $Margen/Contenido/Acciones/Borrar
+@onready var boton_aceptar: TextureButton = $Margen/Contenido/Acciones/Aceptar
 @onready var boton_cerrar: TextureButton = $Margen/Contenido/Acciones/BotonCerrar
 
 var respuesta_actual: String = ""
