@@ -96,7 +96,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tbnhh")
 }],
-"loop": 2,
+"loop": 1,
 "name": &"saltar",
 "speed": 5.0
 }]
@@ -112,14 +112,3 @@ shape = SubResource("RectangleShape2D_ty0te")
 sprite_frames = SubResource("SpriteFrames_ty0te")
 animation = &"saltar"
 frame_progress = 0.45293987
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=714962141]
-zoom = Vector2(2, 2)
-
-[node name="DetectorDanio" type="Area2D" parent="." unique_id=829530290]
-collision_layer = 0
-collision_mask = 4
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectorDanio" unique_id=841958817]
-position = Vector2(-1.5, 3)
-shape = SubResource("RectangleShape2D_w4mfu")
