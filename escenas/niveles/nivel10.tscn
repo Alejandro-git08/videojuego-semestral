@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://dqpsite7tyclm" path="res://assets/ui/heart_full.png" id="11_e05vt"]
 [ext_resource type="Texture2D" uid="uid://bxytmenigntq8" path="res://assets/ui/heart_empty.png" id="12_w6vky"]
 [ext_resource type="Texture2D" uid="uid://ddirlpgqwcygu" path="res://assets/ui/boton_normal_9slice.png" id="13_v04uq"]
+[ext_resource type="AudioStream" uid="uid://btr3f3cn056q7" path="res://audio/game_over.mp3" id="15_w6vky"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_dudt5"]
 texture = ExtResource("1_eqju1")
@@ -315,3 +316,6 @@ offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 32
+
+[node name="AudioMuerte" type="AudioStreamPlayer2D" parent="." unique_id=1481800063]
+stream = ExtResource("15_w6vky")

@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://q7fgd8etl1wb" path="res://escenas/personajes/enemigo1.tscn" id="13_lo1mj"]
 [ext_resource type="PackedScene" uid="uid://dch08flxfbd8n" path="res://escenas/personajes/enemigo2.tscn" id="14_we2ep"]
 [ext_resource type="PackedScene" uid="uid://c2ri8q8qbdor6" path="res://escenas/personajes/enemigo3.tscn" id="15_1tb0v"]
+[ext_resource type="AudioStream" uid="uid://btr3f3cn056q7" path="res://audio/game_over.mp3" id="16_lo1mj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_un6et"]
 texture = ExtResource("1_iejqp")
@@ -309,8 +310,6 @@ distancia_derecha = 200.0
 
 [node name="enemigo3" parent="." unique_id=2030486260 instance=ExtResource("14_we2ep")]
 position = Vector2(906, -253)
-distancia_izquierda = 70.0
-distancia_derecha = 70.0
 
 [node name="enemigo4" parent="." unique_id=313496506 instance=ExtResource("12_kdbdj")]
 position = Vector2(625, 245)
@@ -328,3 +327,6 @@ position = Vector2(619, -320)
 position = Vector2(1415, 156)
 distancia_izquierda = 40.0
 distancia_derecha = 40.0
+
+[node name="AudioMuerte" type="AudioStreamPlayer2D" parent="." unique_id=207433248]
+stream = ExtResource("16_lo1mj")

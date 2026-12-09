@@ -21,6 +21,8 @@ var tween_muerte: Tween
 
 @onready var contlabel3: TextureRect = $CanvasLayer/contlabel3
 @onready var indicador_numero: Label = $CanvasLayer/contlabel3/LabelNumero
+
+@onready var audio_muerte: AudioStreamPlayer2D = $AudioMuerte
 var tween_numero: Tween
 
 func _ready() -> void:
@@ -48,6 +50,7 @@ func _on_jugador_sin_vidas() -> void:
 		return
 
 	jugador_muerto = true
+	audio_muerte.play()
 
 	# Mostrar mensaje de muerte
 	mensaje_muerte.text = "¡Has muerto!"

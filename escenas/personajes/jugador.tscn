@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://dmx2o7rhhxan" path="res://assets/personajes/nova.png" id="1_u120h"]
 [ext_resource type="Script" uid="uid://6ybq5v2rpnnk" path="res://scripts/personajes/jugador.gd" id="1_x8qsx"]
+[ext_resource type="AudioStream" uid="uid://qknta45nuhi0" path="res://audio/sfx_hurt.ogg" id="3_kgvaq"]
+[ext_resource type="AudioStream" uid="uid://buka2cpdgjol4" path="res://audio/sfx_jump-high.ogg" id="4_5qb2f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ty0te"]
 size = Vector2(24, 50)
@@ -127,3 +129,9 @@ collision_mask = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectorDanio" unique_id=841958817]
 position = Vector2(-1, 3)
 shape = SubResource("RectangleShape2D_w4mfu")
+
+[node name="AudioDaño" type="AudioStreamPlayer2D" parent="." unique_id=856577403]
+stream = ExtResource("3_kgvaq")
+
+[node name="AudioSalto" type="AudioStreamPlayer2D" parent="." unique_id=474738540]
+stream = ExtResource("4_5qb2f")

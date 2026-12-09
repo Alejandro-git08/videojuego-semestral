@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://cq6swr7mkw8ak" path="res://escenas/objetos/cofre.tscn" id="10_2o3i8"]
 [ext_resource type="PackedScene" uid="uid://dm7xy6iqj6fgf" path="res://escenas/objetos/maquina.tscn" id="11_w53ep"]
 [ext_resource type="PackedScene" uid="uid://vsgbitunbt5x" path="res://escenas/personajes/enemigo4.tscn" id="12_yx3fb"]
+[ext_resource type="AudioStream" uid="uid://btr3f3cn056q7" path="res://audio/game_over.mp3" id="13_2o3i8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8w2f2"]
 texture = ExtResource("1_0gyj0")
@@ -294,3 +295,6 @@ position = Vector2(614, -97)
 [node name="Area2D3" parent="." unique_id=214081964 instance=ExtResource("10_2o3i8")]
 position = Vector2(660, 16)
 numero_cofre = 7
+
+[node name="AudioMuerte" type="AudioStreamPlayer2D" parent="." unique_id=1876946890]
+stream = ExtResource("13_2o3i8")

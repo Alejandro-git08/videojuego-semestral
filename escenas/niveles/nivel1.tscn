@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://dch08flxfbd8n" path="res://escenas/personajes/enemigo2.tscn" id="12_sabs8"]
 [ext_resource type="PackedScene" uid="uid://c2ri8q8qbdor6" path="res://escenas/personajes/enemigo3.tscn" id="13_yo81p"]
 [ext_resource type="PackedScene" uid="uid://vsgbitunbt5x" path="res://escenas/personajes/enemigo4.tscn" id="14_5pviq"]
+[ext_resource type="AudioStream" uid="uid://btr3f3cn056q7" path="res://audio/game_over.mp3" id="16_xgfye"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_36isw"]
 texture = ExtResource("1_lupek")
@@ -380,3 +381,6 @@ respuesta_esperada = 9
 
 [node name="enemigo5" parent="." unique_id=1549478327 instance=ExtResource("14_5pviq")]
 position = Vector2(994, 305)
+
+[node name="AudioMuerte" type="AudioStreamPlayer2D" parent="." unique_id=690682923]
+stream = ExtResource("16_xgfye")

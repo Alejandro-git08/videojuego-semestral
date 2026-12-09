@@ -43,11 +43,12 @@ animations = [{
 radius = 17.564169
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ty0te"]
-radius = 59.135437
+radius = 137.17871
 
 [node name="enemigo" type="CharacterBody2D" unique_id=2124471099 groups=["enemigos"]]
 collision_layer = 4
 script = ExtResource("1_sfflw")
+intervalo_disparo = 3.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1466726897]
 sprite_frames = SubResource("SpriteFrames_nlvfp")

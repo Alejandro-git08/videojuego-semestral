@@ -13,6 +13,9 @@ signal sin_vidas
 
 @export var limite_caida: float = 800.0
 
+@onready var audio_dano: AudioStreamPlayer2D = $AudioDaño
+@onready var audio_salto: AudioStreamPlayer2D = $AudioSalto
+
 var posicion_inicial: Vector2
 var cayendo_al_vacio: bool = false
 
@@ -46,6 +49,7 @@ func _physics_process(delta: float) -> void:
 	# Salto
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = fuerza_salto
+		audio_salto.play()
 		animacion.play("saltar")
 
 	# Animaciones
@@ -78,6 +82,7 @@ func recibir_danio() -> void:
 		return
 
 	vida -= 1
+	audio_dano.play()
 
 	var interfaz = get_tree().get_first_node_in_group("interfaz")
 	if interfaz:
@@ -94,9 +99,6 @@ func recibir_danio() -> void:
 	invulnerable = false
 	
 func _on_detector_danio_body_entered(cuerpo: Node2D) -> void:
-	if cuerpo.is_in_group("enemigos"):
-		recibir_danio()
-		
 	print("Algo entró en el detector: ", cuerpo.name)
 
 	if cuerpo.is_in_group("enemigos"):
