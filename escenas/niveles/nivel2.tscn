@@ -132,18 +132,11 @@ texture = ExtResource("1_6tp67")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_k8jqw")
 
-[node name="Control" type="Control" unique_id=2048162597]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Control" type="Node2D" unique_id=1588666369]
 script = ExtResource("1_kwua5")
 total_maquinas = 2
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=965073946]
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

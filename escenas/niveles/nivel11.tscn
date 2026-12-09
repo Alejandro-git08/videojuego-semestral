@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dm7xy6iqj6fgf" path="res://escenas/objetos/maquina.tscn" id="4_1b82j"]
 [ext_resource type="PackedScene" uid="uid://dabihesudmp2v" path="res://escenas/objetos/puerta_falsa.tscn" id="5_dtsvh"]
 [ext_resource type="PackedScene" uid="uid://bahvdxx7urr4y" path="res://escenas/objetos/puerta_verdadera.tscn" id="6_ldkan"]
+[ext_resource type="PackedScene" uid="uid://ddosijdc1o07v" path="res://escenas/personajes/enemigo_estatico.tscn" id="7_1b82j"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6v6nl"]
 texture = ExtResource("1_2n24j")
@@ -161,3 +162,21 @@ position = Vector2(-751, 226)
 
 [node name="puerta_verdadera" parent="." unique_id=952390195 instance=ExtResource("6_ldkan")]
 position = Vector2(3247, 146)
+
+[node name="EnemigoEstatico" parent="." unique_id=877591011 instance=ExtResource("7_1b82j")]
+position = Vector2(239, 594)
+
+[node name="EnemigoEstatico2" parent="." unique_id=1302814182 instance=ExtResource("7_1b82j")]
+position = Vector2(337, 595)
+
+[node name="EnemigoEstatico3" parent="." unique_id=133262828 instance=ExtResource("7_1b82j")]
+position = Vector2(1889, 486)
+
+[node name="EnemigoEstatico4" parent="." unique_id=417801200 instance=ExtResource("7_1b82j")]
+position = Vector2(1925, 486)
+
+[node name="EnemigoEstatico5" parent="." unique_id=1876173688 instance=ExtResource("7_1b82j")]
+position = Vector2(1961, 486)
+
+[node name="EnemigoEstatico6" parent="." unique_id=449632858 instance=ExtResource("7_1b82j")]
+position = Vector2(1998, 485)

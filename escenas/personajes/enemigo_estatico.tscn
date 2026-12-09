@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://ddosijdc1o07v"]
+
+[ext_resource type="Script" uid="uid://djkx82u38f6hb" path="res://enemigo_estatico.gd" id="1_i5dwb"]
+[ext_resource type="Texture2D" uid="uid://bfnbfdshcwb2a" path="res://assets/tiles/concha_rosa_1.png" id="2_lnlbs"]
+[ext_resource type="Texture2D" uid="uid://cc7epb5ao75h8" path="res://assets/tiles/concha_rosa_2.png" id="3_man6e"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uj04i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_lnlbs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_man6e")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p5viw"]
+radius = 14.0
+height = 28.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jc63w"]
+radius = 15.0
+
+[node name="EnemigoEstatico" type="StaticBody2D" unique_id=877591011 groups=["enemigos"]]
+position = Vector2(71, 34)
+script = ExtResource("1_i5dwb")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1680061695]
+sprite_frames = SubResource("SpriteFrames_uj04i")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1041994747]
+shape = SubResource("CapsuleShape2D_p5viw")
+
+[node name="DetectorJugador" type="Area2D" parent="." unique_id=1739305665]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectorJugador" unique_id=1580281410]
+shape = SubResource("CapsuleShape2D_jc63w")
