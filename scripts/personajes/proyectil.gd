@@ -1,6 +1,6 @@
 extends Area2D
 
-@export var velocidad: float = 300.0
+@export var velocidad: float = 100.0
 
 var direccion: Vector2 = Vector2.ZERO
 

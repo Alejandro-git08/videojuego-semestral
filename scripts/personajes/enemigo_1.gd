@@ -4,8 +4,8 @@ extends CharacterBody2D
 @export var velocidad: float = 80.0
 
 # Distancias desde la posición inicial
-@export var distancia_izquierda: float = 100.0
-@export var distancia_derecha: float = 100.0
+@export var distancia_izquierda: float = 70.0
+@export var distancia_derecha: float = 70.0
 
 @onready var animacion: AnimatedSprite2D = $AnimatedSprite2D
 

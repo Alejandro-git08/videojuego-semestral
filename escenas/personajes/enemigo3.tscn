@@ -39,8 +39,9 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hvh2g"]
-size = Vector2(32, 36)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ab72m"]
+radius = 13.0
+height = 38.0
 
 [node name="enemigo" type="CharacterBody2D" unique_id=2124471099 groups=["enemigos"]]
 collision_layer = 4
@@ -54,4 +55,4 @@ frame_progress = 0.30178878
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=214707234]
 position = Vector2(0, 3)
-shape = SubResource("RectangleShape2D_hvh2g")
+shape = SubResource("CapsuleShape2D_ab72m")

@@ -26,7 +26,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ty0te"]
-radius = 15.033297
+radius = 11.045361
 
 [node name="Area2D" type="Area2D" unique_id=883868697]
 collision_layer = 8

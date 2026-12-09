@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://6ybq5v2rpnnk" path="res://scripts/personajes/jugador.gd" id="1_x8qsx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ty0te"]
-size = Vector2(40, 54)
+size = Vector2(24, 50)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wkc8u"]
 atlas = ExtResource("1_u120h")
@@ -102,14 +102,14 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w4mfu"]
-size = Vector2(49, 54)
+size = Vector2(34, 54)
 
 [node name="jugador" type="CharacterBody2D" unique_id=1301606665 groups=["jugador"]]
 collision_layer = 2
 script = ExtResource("1_x8qsx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=541172667]
-position = Vector2(-2, 3)
+position = Vector2(0, 4)
 shape = SubResource("RectangleShape2D_ty0te")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1168690753]
@@ -125,5 +125,5 @@ collision_layer = 0
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectorDanio" unique_id=841958817]
-position = Vector2(-1.5, 3)
+position = Vector2(-1, 3)
 shape = SubResource("RectangleShape2D_w4mfu")

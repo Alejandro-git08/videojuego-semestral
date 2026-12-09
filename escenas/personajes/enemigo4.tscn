@@ -39,11 +39,11 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hvh2g"]
-size = Vector2(33, 39)
+[sub_resource type="CircleShape2D" id="CircleShape2D_dek88"]
+radius = 17.564169
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ty0te"]
-radius = 129.38702
+radius = 59.135437
 
 [node name="enemigo" type="CharacterBody2D" unique_id=2124471099 groups=["enemigos"]]
 collision_layer = 4
@@ -57,7 +57,7 @@ frame_progress = 0.2744012
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=214707234]
 position = Vector2(-0.5, 1.5)
-shape = SubResource("RectangleShape2D_hvh2g")
+shape = SubResource("CircleShape2D_dek88")
 
 [node name="Deteccion" type="Area2D" parent="." unique_id=1662973950]
 collision_layer = 0

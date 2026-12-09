@@ -39,8 +39,8 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ty0te"]
-size = Vector2(32, 30)
+[sub_resource type="CircleShape2D" id="CircleShape2D_c3akx"]
+radius = 14.142136
 
 [node name="enemigo" type="CharacterBody2D" unique_id=1623968555 groups=["enemigos"]]
 collision_layer = 4
@@ -52,5 +52,5 @@ animation = &"caminar"
 frame_progress = 0.808323
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=834839854]
-position = Vector2(0, 2)
-shape = SubResource("RectangleShape2D_ty0te")
+position = Vector2(0, 4)
+shape = SubResource("CircleShape2D_c3akx")
